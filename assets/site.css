@@ -71,7 +71,7 @@ html:lang(zh-CN) { line-break: strict }
 header, footer { font-size: .94rem }
 header { border-bottom: 1px solid var(--line) }
 .header-row, .brand, nav, .tools, .cv, .contacts, .contacts a, .footer-row, .footer-row a, .text-link, .section-head,
-.paper-actions, .paper-actions a, summary, .copy, figcaption, .switch, .explain { display: flex; align-items: center }
+.paper-actions, .paper-actions a, summary, .disclose, .copy, figcaption, .switch, .explain { display: flex; align-items: center }
 .header-row { min-height: 82px; color: var(--ink); gap: 34px }
 .brand { margin-right: auto; gap: 11px; font: 400 1.38rem/1 var(--serif); letter-spacing: -.035em; white-space: nowrap }
 .brand img { width: 35px; height: 35px }
@@ -99,7 +99,7 @@ h1 span:lang(en) { font-family: var(--serif); letter-spacing: -.02em; font-size:
 .statement:lang(zh-CN) { line-height: 1.88; letter-spacing: .02em }
 .contacts { column-gap: 25px; row-gap: 5px; flex-wrap: wrap; margin-top: 1.6rem; color: var(--teal); font-size: .99rem }
 .contacts a, .footer-row a { gap: 7px; min-height: 36px }
-.contacts a:hover, .text-link:hover, .footer-row a:hover, .paper-actions :is(summary,a):hover {
+.contacts a:hover, .text-link:hover, .footer-row a:hover, .paper-actions :is(summary,a,.disclose):hover {
   color: var(--teal-hover); text-decoration: underline; text-underline-offset: 4px
 }
 /* Clustering illustration */
@@ -134,15 +134,17 @@ body:has(dialog[open]) { overflow: hidden }
 .authors { font-size: .98rem; color: var(--text) }
 .summary { margin: .68rem 0 0; max-width: 78ch; font-size: 1rem; color: var(--muted); text-wrap: pretty }
 .paper-actions { flex-wrap: wrap; align-items: flex-start; gap: 0 24px; margin-top: .68rem }
-.paper-actions a, summary { width: fit-content; gap: 5px; padding: 6px 0 }
+.paper-actions a, summary, .disclose { width: fit-content; gap: 5px; padding: 6px 0 }
 summary { list-style: none; white-space: nowrap }
 summary::-webkit-details-marker { display:none }
 .plus { position: relative; height: 14px; width: 14px; margin-left: 1px }
 .plus:before, .plus:after { content:''; position:absolute; width: 11px; height: 1.5px; background: currentColor; top: 6px; left: 2px }
 .plus:after { transform:rotate(90deg) }
-details[open] .plus:after { transform: none }
+details[open] .plus:after, .disclose[aria-expanded=true] .plus:after { transform: none }
 details[open] { width: 100%; order: 3 }
-details[open] summary { color: var(--ink) }
+details[open] summary, .disclose[aria-expanded=true] { color: var(--ink) }
+.paper-actions > .panel { width: 100%; min-width: 0; order: 4 }
+.disclose[aria-expanded=true] { text-decoration: underline; text-underline-offset: 4px }
 .panel { margin-top: .45rem; background: var(--soft); color: var(--text); border-radius: 6px; padding: 20px 22px; font-weight: 400; font-size: .975rem }
 pre { overflow-wrap: anywhere; white-space: pre-wrap; font: .87rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace }
 .copy { gap: 6px; padding: 7px 13px; border-radius: 5px; background: var(--teal); color: white; font-size: .88rem; margin-top: 14px }
@@ -249,6 +251,6 @@ footer { background: #f1f4ef; border-top: 1px solid var(--line) }
   h1 { font-size:32pt }
   h2 { font-size:20pt }
   .block, .paper { padding-block:14px }
-  .statement, .affil, .owners, .journal, .contacts { font-size:10.5pt }
+  .statement, .affil, .authors, .journal, .contacts { font-size:10.5pt }
   .paper, .directions article, .background>div, .teaching { break-inside:avoid }
 }

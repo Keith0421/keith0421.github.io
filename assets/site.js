@@ -25,13 +25,35 @@
       timer = setTimeout(() => { text.textContent = original; }, 2600);
     });
   }
-  for (const item of document.querySelectorAll('.reveal')) {
-    item.addEventListener('toggle', () => {
-      if (!item.open) return;
-      for (const other of item.parentElement.querySelectorAll('details')) {
-        if (other !== item) other.open = false;
-      }
+  // Keep all controls on the same line when a panel opens. With scripting
+  // disabled the native details elements still expose both panels.
+  for (const row of document.querySelectorAll('.paper-actions')) {
+    const prefix = row.closest('article').id;
+    const entries = Array.from(row.querySelectorAll('details'), (details, i) => {
+      const heading = details.querySelector('summary');
+      const panel = details.querySelector('.panel');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'disclose';
+      btn.append(...heading.childNodes);
+      btn.setAttribute('aria-expanded', 'false');
+      panel.hidden = true;
+      panel.id = prefix + '-detail-' + i;
+      btn.setAttribute('aria-controls', panel.id);
+      details.replaceWith(btn);
+      row.append(panel);
+      return { btn, panel };
     });
+    for (const entry of entries) {
+      entry.btn.addEventListener('click', () => {
+        const show = entry.panel.hidden;
+        for (const target of entries) {
+          const active = target === entry && show;
+          target.panel.hidden = !active;
+          target.btn.setAttribute('aria-expanded', String(active));
+        }
+      });
+    }
   }
 
   // Draw precomputed assignments. Point size and opacity have no statistical meaning.
